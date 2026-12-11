@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the New CMS: Minted FY27 Proposal (Minted style)</title>
+<meta name="claude:search" content="A Minted-inspired version of an interactive proposal page from DEPT to Minted for FY27: content strategy and modeling, and AI-enabled marketing workflows. Readers get a short intro, then tabs for each engagement, a clickable timeline, a moves table and deliverable cards that open a detail drawer. Warm paper tones, letterpress green, gilt accents and an elegant serif, in light and dark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf8f4,#121a18);--sf:light-dark(#ffffff,#1a2421);--sf2:light-dark(#f1ece3,#22302c);--line:light-dark(#e4ddd0,#2e3d39);
+--fg:light-dark(#1c2b28,#eee9df);--mu:light-dark(#5e6b67,#a3ada8);--ac:light-dark(#2f4a44,#c9a46a);--acs:light-dark(#e9eee9,#2a2c22);--ink:light-dark(#1c2b28,#0e1513);
+--ok:light-dark(#147a4b,#5fd39b);--okb:light-dark(#e1f3ea,#183327);--wa:light-dark(#9a5b00,#f3bb5c);--wab:light-dark(#fdf0d8,#3a2c13);
+--fd:"Cormorant Garamond",Georgia,serif;--fb:"Jost","Helvetica Neue",Arial,sans-serif;--fm:"Jost","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.eb{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:600}
+.num{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.mu{color:var(--mu)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap;background:var(--sf2);color:var(--mu)}
+.pill.ac{background:var(--acs);color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ink);color:#f6f1e7;position:relative;overflow:hidden;min-height:100svh;display:flex}
+.hero .wrap{width:100%;padding-block:40px 36px;display:grid;gap:22px;position:relative;align-content:end}
+.hero .eb{color:#d9bc88}
+.hero h1{font-size:clamp(48px,10vw,148px);line-height:.9;letter-spacing:-.04em;font-weight:700}
+.hero h1 span{color:#c9a46a}
+.hero .sub{font-size:clamp(17px,2vw,24px);max-width:40ch;color:#d8d2c4}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px}
+.hero .meta span{border:1px solid #3a4b47;border-radius:999px;padding:5px 12px;font-size:13px;color:#cfc8b8}
+.hero .tog{position:absolute;top:28px;right:16px;display:flex;align-items:center;gap:8px;background:none;border:1px solid #3a4b47;border-radius:999px;padding:6px 12px 6px 8px;color:#cfc8b8;font-size:13px;cursor:pointer}
+.hero .tog i{width:30px;height:18px;border-radius:9px;background:#3a4b47;position:relative;transition:background .18s}
+.hero .tog i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .18s}
+.hero .tog[aria-pressed=true] i{background:#c9a46a}
+.hero .tog[aria-pressed=true] i::after{transform:translateX(12px)}
+.cue{justify-self:start;margin-top:28px;display:flex;align-items:center;gap:10px;background:none;border:0;color:#cfc8b8;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:8px 0}
+.cue i{width:34px;height:34px;border-radius:50%;border:1px solid #55665f;display:grid;place-items:center;font-style:normal;animation:bob 1.8s ease-in-out infinite}
+.cue:hover{color:#fff}.cue:hover i{border-color:#c9a46a}
+@keyframes bob{50%{transform:translateY(5px)}}
+.rings{position:absolute;right:-160px;top:-120px;width:720px;height:720px;pointer-events:none;opacity:.9}
+.rings circle{fill:none;stroke:#c9a46a;stroke-width:1.2;transform-origin:280px 280px;animation:pulse 6s ease-in-out infinite}
+.rings circle:nth-child(2){animation-delay:-2s;stroke-opacity:.55}
+.rings circle:nth-child(3){animation-delay:-4s;stroke-opacity:.3}
+@keyframes pulse{0%,100%{transform:scale(.92)}50%{transform:scale(1.04)}}
+.rise{animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:720px){.rings{width:380px;height:380px;right:-170px;top:-90px}.hero .tog{position:static;justify-self:start}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+</style>
+<div id="intro">
+<header class="hero">
+  <svg class="rings" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="270"/><circle cx="280" cy="280" r="200"/><circle cx="280" cy="280" r="130"/></svg>
+  <div class="wrap">
+    <span class="eb rise">Strategy read-out · December 2026</span>
+    <h1 class="rise" style="animation-delay:.06s">Beyond the<br>new CMS <span>| Proposal</span></h1>
+    <p class="sub rise" style="animation-delay:.12s">Where Minted can be by 2030, and what to build in 2027 to get there.</p>
+    <button class="cue rise" style="animation-delay:.3s" data-scroll="why"><i>↓</i>Scroll to begin</button>
+  </div>
+</header>
+
+<style>
+.why{background:var(--acs);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:12px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start}
+.why .tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ac);color:#fff;border-radius:4px;padding:2px 7px;white-space:nowrap;margin-top:2px}
+.why b{color:var(--ac)}
+.scrolly{position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.pin>.wrap{width:100%}
+.prog{position:absolute;left:0;top:0;height:3px;background:var(--ac);width:calc(var(--p,0)*100%)}
+/* why now */
+#why{height:320svh;background:var(--bg)}
+.why-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:center}
+.why-l{display:grid;gap:22px}
+.why-l .eb{color:var(--ac)}
+.statement{font-family:var(--fd);font-size:clamp(34px,5.4vw,78px);line-height:.98;letter-spacing:-.035em;font-weight:700}
+.statement span{background:linear-gradient(90deg,var(--ac) 0 50%,var(--mu) 50% 100%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.2s cubic-bezier(.16,1,.3,1)}
+.lit .statement span{background-position:0 0}
+.amb{font-size:clamp(16px,1.5vw,20px);max-width:46ch}
+.facts{display:grid;gap:clamp(14px,3vh,28px)}
+.fact{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:clamp(12px,2vh,20px)}
+.fact .v{font-family:var(--fd);font-size:clamp(40px,5vw,76px);font-weight:700;line-height:.95;letter-spacing:-.035em}
+.fact:first-child .v{color:var(--ac)}
+.fact p{color:var(--mu);max-width:34ch}
+.js .step{opacity:0;transform:translateY(36px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.js .step.on{opacity:1;transform:none}
+.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mu);letter-spacing:.06em;text-transform:uppercase;transition:opacity .3s}
+.end .hint{opacity:0}
+/* questions */
+#asks{height:520svh;background:var(--sf)}
+#asks .pin{align-items:stretch}
+.asks-in{display:flex;flex-direction:column;gap:clamp(14px,2.6vh,26px);padding-block:clamp(28px,7vh,72px) clamp(20px,4vh,40px);height:100%}
+.asks-h .eb{color:var(--ac)}
+.asks-h h2{font-size:clamp(30px,4.2vw,58px);line-height:1;letter-spacing:-.03em;margin-top:10px;max-width:18ch}
+.qlist{display:flex;flex-direction:column;gap:10px}
+.ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,4vw,56px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(18px,3vh,30px);transition:padding .5s cubic-bezier(.16,1,.3,1),gap .5s}
+.ask .n{font-family:var(--fm);font-size:13px;color:var(--ac);display:flex;gap:8px;align-items:center}
+.ask .n .ok{display:none;font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--okb);color:var(--ok);border-radius:999px;padding:1px 8px}
+.ask h3{font-size:clamp(26px,3.2vw,44px);line-height:1.04;letter-spacing:-.025em;margin-top:8px;transition:font-size .5s cubic-bezier(.16,1,.3,1)}
+.ask .ans{border-left:3px solid var(--ac);padding-left:clamp(14px,2vw,24px);display:grid;gap:8px;transition:opacity .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.ask .ans p{font-size:clamp(17px,1.6vw,22px);line-height:1.45;transition:font-size .5s cubic-bezier(.16,1,.3,1)}
+.js .ask.wait{display:none}
+.js .ask.cur{animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+.js .ask.cur:not(.said) .ans{opacity:0;transform:translateX(28px)}
+.js .ask.done{padding-top:12px;gap:clamp(12px,3vw,40px);align-items:baseline}
+.js .ask.done h3{font-size:clamp(16px,1.4vw,19px);margin-top:2px}
+.js .ask.done .ans{border-left-width:2px;padding-left:12px}
+.js .ask.done .ans .eb{display:none}
+.js .ask.done .ans p{font-size:clamp(13px,1.1vw,15px);color:var(--mu)}
+.js .ask.done .n .ok{display:inline-block}
+.reuse{display:flex;gap:14px;align-items:flex-start;background:var(--acs);border-radius:12px;padding:16px 20px}
+.reuse b{color:var(--ac)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--ac)}
+@media(max-width:820px){.why-g{grid-template-columns:minmax(0,1fr);gap:22px}.fact .v{font-size:36px}.fact p{font-size:14px}.ask{grid-template-columns:minmax(0,1fr);gap:12px}.js .ask.done{grid-template-columns:minmax(0,1fr);gap:6px;padding-top:10px}.js .ask.done .ans p{font-size:13px}.amb{font-size:15px}}
+@media(max-height:700px){.fact .v{font-size:40px}.statement{font-size:clamp(30px,4.4vw,56px)}}
+/* static fallback */
+.static-intro #why,.static-intro #asks{height:auto}
+.static-intro .pin{position:static;height:auto;padding-block:72px}
+.static-intro .hint,.static-intro .prog{display:none}
+</style>
+<section class="scrolly" id="why" aria-label="Why now">
+  <div class="pin">
+    <span class="prog"></span>
+    <div class="wrap why-g">
+      <div class="why-l">
+        <span class="eb">The case for change</span>
+        <p class="statement">A CMS migration is a rare moment when <span>everything is open to change.</span></p>
+        <p class="amb step" data-at=".8"><span class="eb" style="display:block;margin-bottom:6px">The 2030 ambition</span><b>AI discovers. Minted converts.</b> AI assistants should find Minted’s curated designs, then send people to personalize and buy.</p>
+      </div>
+      <div class="facts">
+        <div class="fact step" data-at=".1"><span class="v">13 weeks</span><p>Engineering-led publishing takes 13 weeks for new pages and 7–9 weeks for updates.</p></div>
+        <div class="fact step" data-at=".33"><span class="v">−24%</span><p>Organic search is down 24%; Minted targets up to $8M in growth from conversion and search/AI.</p></div>
+        <div class="fact step" data-at=".56"><span class="v">Aug 2027</span><p>The August 2027 CMS migration should unlock growth, not simply recreate today.</p></div>
+      </div>
+    </div>
+    <span class="hint">Keep scrolling</span>
+  </div>
+</section>
+
+<section class="scrolly" id="asks" aria-label="Three questions you left us with">
+  <div class="pin">
+    <span class="prog"></span>
+    <div class="wrap asks-in">
+      <div class="asks-h" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div><span class="eb">What we heard on November 18</span><h2>Three questions you left us with</h2></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <div class="qlist" id="qa"></div>
+      <div class="reuse step" data-at=".92"><p>You also told us the content visioning already under way has not yet covered reuse across channels. Both engagements feed that work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bridge" aria-label="The engagements">
+  <div class="wrap">
+    <div class="rv"><span class="eb">The engagements</span><h2>Two ways <span>to start.</span></h2></div>
+    <button class="go rv" data-scroll="proposal">Explore the engagements →</button>
+  </div>
+</section>
+</div>
+
+<style>
+.bridge{background:var(--ink);color:#f6f1e7;min-height:80svh;display:flex;align-items:center;position:relative;overflow:hidden}
+.bridge .wrap{width:100%;padding-block:clamp(56px,10vh,96px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.bridge .eb{color:#d9bc88}
+.bridge h2{font-size:clamp(40px,7vw,104px);line-height:.92;letter-spacing:-.04em;max-width:12ch;margin-top:12px}
+.bridge h2 span{color:#c9a46a}
+.bridge .go{background:#c9a46a;color:#fff;border:0;border-radius:999px;padding:16px 26px;font-size:16px;font-weight:600;cursor:pointer;transition:background .18s,transform .18s}
+.bridge .go:hover{background:#b48e52;transform:translateX(3px)}
+.ehead{background:var(--ink);color:#f6f1e7;position:relative;overflow:hidden}
+.ehead .wrap{padding-block:clamp(28px,6vh,56px) clamp(22px,4vh,36px);display:grid;gap:10px;position:relative}
+.ehead .eb{color:#d9bc88}
+.ehead h1{font-size:clamp(30px,4.4vw,56px);line-height:.95;letter-spacing:-.035em}
+.ehead h1 span{color:#c9a46a}
+.ehead .rings{width:420px;height:420px;right:-120px;top:-180px}
+.restart{position:fixed;left:16px;bottom:16px;z-index:8;display:flex;align-items:center;gap:8px;background:var(--ink);color:#f6f1e7;border:1px solid #34443f;border-radius:999px;padding:10px 16px 10px 12px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.18);transition:background .18s,transform .18s}
+.restart:hover{background:#c9a46a;border-color:#c9a46a;transform:translateY(-2px)}
+.restart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#eng:not([hidden]) .ehead .wrap,#eng:not([hidden]) nav.tabs{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+</style>
+<div id="eng" hidden>
+<header class="ehead">
+  <svg class="rings" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="270"/><circle cx="280" cy="280" r="200"/><circle cx="280" cy="280" r="130"/></svg>
+  <div class="wrap"><span class="eb">Strategy read-out · December 2026</span><h1>Beyond the new CMS <span>| Proposal</span></h1></div>
+</header>
+<button class="restart" id="restart" aria-label="Start over from the intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></svg>Start over</button>
+<main class="wrap" id="proposal">
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scroll-margin-top:0}
+nav.tabs a{padding:12px 14px;color:var(--mu);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;flex:none}
+nav.tabs a[aria-current=page]{color:var(--fg);border-color:var(--ac)}
+.view{display:grid;gap:16px;padding-block:22px 64px}
+.view[hidden]{display:none}
+.vh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.vh h2{font-size:26px}
+.price{font-family:var(--fd);font-weight:700;font-size:18px}
+.view.show>*{animation:rise .45s cubic-bezier(.16,1,.3,1) both}
+.view.show>*:nth-child(2){animation-delay:.05s}.view.show>*:nth-child(3){animation-delay:.1s}.view.show>*:nth-child(4){animation-delay:.15s}.view.show>*:nth-child(5){animation-delay:.2s}
+</style>
+<nav class="tabs" aria-label="Proposal sections">
+  <a href="#overview" data-tab="overview">Overview</a>
+  <a href="#engagement-a" data-tab="engagement-a">A · Content strategy and modeling</a>
+  <a href="#engagement-b" data-tab="engagement-b">B · AI-enabled marketing workflows</a>
+  <a href="#how-we-work" data-tab="how-we-work">How we work together</a>
+  <a href="#next-steps" data-tab="next-steps">Next steps</a>
+</nav>
+
+<!-- OVERVIEW -->
+<style>
+.engs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.eng{all:unset;box-sizing:border-box;cursor:pointer;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:12px;align-content:start;position:relative;overflow:hidden;transition:border-color .18s,transform .18s}
+.eng:hover{border-color:var(--ac);transform:translateY(-2px)}
+.eng:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.eng .L{position:absolute;right:-6px;top:-26px;font-family:var(--fd);font-weight:700;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line);transition:-webkit-text-stroke-color .18s}
+.eng:hover .L{-webkit-text-stroke-color:var(--ac)}
+.eng h3{font-size:22px;max-width:16ch}
+.eng .get{background:var(--sf2);border-radius:10px;padding:12px 14px}
+.eng .go{font-size:13px;font-weight:600;color:var(--ac)}
+.seq{display:flex;gap:14px;align-items:flex-start;border-left:3px solid var(--ac);padding:4px 0 4px 16px}
+.seq details summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:13px;margin-top:4px}
+.seq details p{margin-top:6px;color:var(--mu);max-width:85ch}
+.gantt{display:grid;gap:10px}
+.gr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.gr .nm{font-weight:600;font-size:14px}
+.gr .nm small{display:block;font-weight:400;color:var(--mu);font-size:12px}
+.track{display:flex;gap:3px}
+.seg{all:unset;box-sizing:border-box;cursor:pointer;height:44px;border-radius:8px;background:var(--sf2);display:flex;flex-direction:column;justify-content:center;padding:0 12px;font-size:13px;font-weight:600;transition:background .18s,color .18s;transform-origin:left;animation:grow .7s cubic-bezier(.16,1,.3,1) both}
+.seg small{font-weight:400;color:var(--mu);font-size:11px;font-family:var(--fm)}
+.seg.p0{background:var(--acs)}.seg.p1{background:color-mix(in srgb,var(--ac) 32%,var(--sf))}.seg.p2{background:var(--ac);color:#fff}.seg.p2 small{color:#f1ece3}
+.seg:hover{background:var(--ink);color:#fff}.seg:hover small{color:#cfc8b8}
+.seg:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@keyframes grow{from{transform:scaleX(0);opacity:0}}
+.wk{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}
+.wk div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:11px;color:var(--mu);font-family:var(--fm)}
+.scroll{overflow-x:auto;background:var(--sf);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:600;background:var(--sf2)}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:var(--sf2)}
+tbody tr:last-child td{border-bottom:0}
+td .mv{font-weight:600}
+td.off{color:var(--mu)}
+@media(max-width:820px){.engs{grid-template-columns:minmax(0,1fr)}.gr,.wk{grid-template-columns:minmax(0,1fr)}.wk span:first-child{display:none}}
+</style>
+<section class="view" id="view-overview">
+  <div class="vh"><h2>Two ways to start</h2><span class="mu" style="font-size:13px">Click an engagement, a phase or a move for detail</span></div>
+  <div class="engs">
+    <button class="eng" data-jump="engagement-a"><span class="L" aria-hidden="true">A</span><span class="pill ac" style="justify-self:start">12 weeks · $200K</span><h3>Content strategy and modeling</h3><p style="font-weight:600">What Minted publishes</p><p class="mu">Sets how content is structured around what Minted sells. It is the content model behind 4 of the 5 moves we showed in November: richer product pages, answer-ready content, personalization and reuse across channels.</p><div class="get"><span class="eb">What you get</span><p style="font-weight:600">A content model and page-level briefs your migration team can build from.</p></div><span class="go">See Engagement A →</span></button>
+    <button class="eng" data-jump="engagement-b"><span class="L" aria-hidden="true">B</span><span class="pill ac" style="justify-self:start">10–12 weeks · $180–250K</span><h3>AI-enabled marketing workflows</h3><p style="font-weight:600">How marketing gets work done</p><p class="mu">Maps how content and marketing work gets done today, finds and values where AI helps, then designs and tests the new way of working. This is the ‘AI agents in the workflow’ step from November: agents draft, tag and check, and an owner approves.</p><div class="get"><span class="eb">What you get</span><p style="font-weight:600">A valued list of AI opportunities, a designed way of working, and pilot results.</p></div><span class="go">See Engagement B →</span></button>
+  </div>
+  <div class="seq">
+    <div><p style="font-weight:600">A should run in advance of B as it supplies the content model B is built on.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="vh"><h3 style="font-size:17px">How each engagement runs</h3><span class="mu" style="font-size:12px">B runs 10–12 weeks depending on scope</span></div>
+    <div class="gantt" id="gantt"></div>
+  </div>
+  <div style="display:grid;gap:10px">
+    <div class="vh"><h3 style="font-size:17px">The five moves from November</h3><span class="mu" style="font-size:12px">Click a move for detail</span></div>
+    <div class="scroll"><table><thead><tr><th style="width:28%">Move</th><th>The moves Engagement A sets up</th><th>What each move asks of your team (B)</th></tr></thead><tbody id="moves"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT A / B (rendered) -->
+<style>
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dc{all:unset;box-sizing:border-box;cursor:pointer;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;align-content:start;transition:border-color .18s,transform .18s}
+.dc:hover{border-color:var(--ac);transform:translateY(-2px)}
+.dc:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.dc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dc .n{font-family:var(--fm);font-size:12px;color:var(--ac);font-weight:500}
+.dc h3{font-size:17px}
+.dc p{color:var(--mu);font-size:14px}
+.outcome{background:var(--ink);color:#f6f1e7;border-radius:12px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.outcome .eb{color:#d9bc88}
+.outcome p{font-family:var(--fd);font-size:18px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two .eb{color:var(--ac)}
+.two ul{margin:0;padding-left:18px;display:grid;gap:4px;color:var(--mu)}
+.fn{font-size:12px}
+@media(max-width:960px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dl,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.dshow{background:var(--sf);border:1px solid var(--line);border-radius:16px;overflow:hidden;--dur:6.5s}
+.dshow-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dshow-h h3{font-size:18px;margin-top:2px}
+.ctrl{display:flex;align-items:center;gap:10px}
+.cnt{font-size:13px;color:var(--mu);white-space:nowrap}
+.pp{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sf2);display:grid;place-items:center;cursor:pointer}
+.pp:hover{border-color:var(--ac)}
+.pp svg{width:16px;height:16px;fill:none;stroke:var(--fg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pp .i-play{display:none;fill:var(--fg);stroke:none}
+.dshow.paused .pp .i-pause{display:none}.dshow.paused .pp .i-play{display:block}
+.dshow-b{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.rail{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg)}
+.ri{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line);transition:background .2s,color .2s;color:var(--mu)}
+.ri:last-child{border-bottom:0}
+.ri:hover{background:var(--sf2);color:var(--fg)}
+.ri:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.ri-n{font-size:12px}
+.ri-t{font-weight:600;font-size:15px;line-height:1.3}
+.ri-t small{display:block;font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-top:3px}
+.ri .bar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:transparent}
+.ri .bar b{display:block;height:100%;width:0;background:var(--ac)}
+.ri.done .bar b{width:100%;opacity:.25}
+.ri.on{background:var(--sf);color:var(--fg)}
+.ri.on .ri-n{color:var(--ac)}
+.ri.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
+.ri.on .bar b{width:100%;animation:fill var(--dur) linear both}
+.dopen .ri.on .bar b,.dshow.paused .ri.on .bar b,.dshow:has(.stage:hover) .ri.on .bar b{animation-play-state:paused}
+.dshow.static .ri.on .bar b{animation:none}
+@keyframes fill{from{width:0}}
+.stage{position:relative;padding:clamp(20px,3vw,36px);display:grid;gap:16px;align-content:start;min-height:420px;overflow:hidden}
+.stage .big{position:absolute;right:-8px;top:-34px;font-family:var(--fd);font-weight:700;font-size:clamp(140px,16vw,220px);line-height:1;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ac) 45%,transparent);pointer-events:none}
+.stage>*:not(.big){position:relative;animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+.stage>*:nth-child(3){animation-delay:.06s}.stage>*:nth-child(4){animation-delay:.12s}.stage>*:nth-child(5){animation-delay:.18s}.stage>*:nth-child(6){animation-delay:.24s}
+.stage .big{animation:bigin .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes bigin{from{opacity:0;transform:translateX(30px)}}
+.stage h4{font-family:var(--fd);font-size:clamp(26px,3vw,40px);line-height:1.02;letter-spacing:-.02em;margin:0;max-width:16ch}
+.stage .lead{font-size:clamp(16px,1.4vw,19px);max-width:min(52ch,72%)}@media(max-width:820px){.stage .lead{max-width:none}}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;max-width:520px}
+.strip i{height:10px;border-radius:3px;background:var(--sf2)}
+.strip i.in{background:var(--ac)}
+.strip-l{display:flex;justify-content:space-between;max-width:520px;font-size:11px;color:var(--mu);font-family:var(--fm);margin-top:4px}
+.stage ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--mu);max-width:62ch}
+.stage .more{justify-self:start;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.stage .more:hover{border-color:var(--ac);color:var(--ac)}
+@media(max-width:820px){.dshow-b{grid-template-columns:minmax(0,1fr)}.rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.ri{flex:0 0 200px;border-bottom:0;border-right:1px solid var(--line)}.ri.on::before{top:auto;height:3px;width:100%;bottom:auto;top:0}.stage{min-height:0}}
+</style>
+<section class="view" id="view-engagement-a" hidden></section>
+<section class="view" id="view-engagement-b" hidden></section>
+
+<!-- HOW WE WORK -->
+<style>
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lane{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:10px;align-content:start}
+.lane.mid{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.lane h3{font-size:18px}
+.lane.mid h3{color:var(--ac)}
+.lane ul{margin:0;padding:0;list-style:none;display:grid}
+.lane li{padding:9px 0;border-top:1px solid var(--line);color:var(--mu)}
+@media(max-width:820px){.lanes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="view-how-we-work" hidden>
+  <div class="vh"><h2>Your teams run the build. We bring the model and the workflow design.</h2></div>
+  <div class="lanes">
+    <div class="lane"><h3>Minted leads</h3><ul><li>The experience vision and UX work already under way</li><li>Content creation and design</li><li>Platform, build and migration</li><li>Every approval before content goes live</li><li>Implementing and tuning the agents after handoff</li></ul></div>
+    <div class="lane mid"><h3>Together</h3><ul><li>Working sessions with Marketing, Product, Engineering and the PIM team</li><li>Choosing priority pages and pilot use cases</li><li>The pilot with your marketing team</li></ul></div>
+    <div class="lane"><h3>DEPT® leads</h3><ul><li>Content strategy and content model</li><li>Workflow design, value case and proof of concept</li><li>Guardrails and measurement</li><li>The readout in April</li></ul></div>
+  </div>
+  <div class="why"><span class="tag">Scope</span><p>Scaling the pilot and migration support are separate from these two engagements.</p></div>
+</section>
+
+<!-- NEXT STEPS -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;background:var(--line)}
+.stp{position:relative;display:grid;gap:8px;padding-right:16px;align-content:start}
+.stp .dot{width:44px;height:44px;border-radius:50%;background:var(--sf);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--fd);font-weight:700;position:relative;transition:border-color .18s,background .18s,color .18s}
+.stp:first-child .dot,.stp:last-child .dot{background:var(--ac);border-color:var(--ac);color:#fff}
+.stp h3{font-size:17px;margin-top:6px}
+.stp p{color:var(--mu);font-size:14px}
+.close{background:var(--ink);color:#f6f1e7;border-radius:14px;padding:clamp(22px,4vw,40px);display:grid;gap:12px;position:relative;overflow:hidden}
+.close h2{font-size:clamp(26px,3.6vw,44px);line-height:1.02;max-width:22ch}
+.close h2 span{color:#c9a46a}
+.close p{color:#cfc8b8}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr);gap:18px}.steps::before{display:none}}
+</style>
+<section class="view" id="view-next-steps" hidden>
+  <div class="vh"><h2>How we start</h2></div>
+  <div class="steps">
+    <div class="stp"><span class="dot">1</span><h3>Align on scope</h3><p>Confirm Engagement A, B or both, so we can assign the team and schedule kickoff for mid-January.</p></div>
+    <div class="stp"><span class="dot">2</span><h3>Access and kickoff</h3><p>Bring Marketing, Product, Engineering and the PIM team together. Set up access to Drupal, analytics, GEO data and the PIM.</p></div>
+    <div class="stp"><span class="dot">3</span><h3>First 4 weeks</h3><p>Assess priority content and workflows, set baselines, and align on initial models, AI use cases and guardrails.</p></div>
+    <div class="stp"><span class="dot">4</span><h3>Readout in April</h3><p>Model, briefs and pilot results delivered before migration starts.</p></div>
+  </div>
+  <p class="mu">Coming separately: a session on where this approach has worked for other clients.</p>
+  <div class="close"><h2>A CMS migration is a rare moment when everything is open to change. <span>Start building the Minted of 2030 in January.</span></h2><p>Next: a conversation after the holidays on which engagement fits.</p></div>
+</section>
+</main>
+</div>
+
+<!-- DRAWER -->
+<style>
+.scrim{position:fixed;inset:0;background:rgb(10 12 18/.5);z-index:20;animation:fade .18s both}
+@keyframes fade{from{opacity:0}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:21;overflow-y:auto;border-left:1px solid var(--line);padding:22px 22px 40px;display:grid;gap:14px;align-content:start;animation:slide .24s cubic-bezier(.16,1,.3,1) both}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.drawer[hidden],.scrim[hidden]{display:none}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dh h2{font-size:24px;margin-top:6px}
+.x{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;flex:none}
+.drawer ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--mu)}
+.drawer .card h3{font-size:15px}
+.nav2{display:flex;justify-content:space-between;gap:8px}
+.nav2 button{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px}
+.nav2 button:hover{border-color:var(--ac)}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;font-size:14px}
+.kv dt{color:var(--mu)}.kv dd{margin:0}
+</style>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside>
+
+<style>
+/* Minted-inspired finish: paper, letterpress green, gilt, serif display */
+h1,h2,h3,h4,.statement,.fact .v,.price,.tile .n,.outcome p,.eng .L,.stage .big,.stp .dot{font-family:var(--fd);font-weight:500;letter-spacing:-.005em}
+.hero h1{font-size:clamp(56px,11vw,168px);line-height:.88;letter-spacing:-.015em;font-weight:500}
+.ehead h1,.close h2,.bridge h2,.asks-h h2,.vh h2,.stage h4{font-weight:500}
+.hero h1 span{font-style:italic}
+.hero .eb,.eb{letter-spacing:.16em}
+.statement{font-size:clamp(38px,6vw,88px);line-height:1}
+.fact .v{font-size:clamp(44px,5.6vw,86px)}
+.asks-h h2,.bridge h2{font-weight:500}
+.bridge h2{font-size:clamp(48px,8vw,120px)}
+.bridge h2 span,.close h2 span,.ehead h1 span{font-style:italic}
+.bridge .go,.restart:hover{color:#1c2b28}
+.bridge .go{background:#c9a46a}
+.bridge .go:hover{background:#d9bc88}
+.restart:hover{background:#c9a46a;border-color:#c9a46a}
+.vh h2{font-size:34px}
+.eng h3,.lane h3{font-size:26px}
+.dc h3,.q h3,.stp h3{font-size:21px}
+.ask h3{font-size:clamp(30px,3.6vw,50px)}
+.js .ask.done h3{font-size:clamp(19px,1.6vw,23px)}
+.stage h4{font-size:clamp(32px,3.6vw,50px);font-weight:500}
+.outcome p{font-size:22px}
+.pill{border-radius:2px;letter-spacing:.04em}
+.card,.eng,.dc,.lane,.dshow,.scroll,.reuse,.why,.tile{border-radius:4px}
+.seg{border-radius:2px}
+.eng .L{font-style:italic}
+.seg.p1{background:color-mix(in srgb,var(--ac) 22%,var(--sf))}
+.ri.on .bar b,.ri .bar b{background:#c9a46a}
+.ri.on::before{background:var(--ac)}
+.prog{background:#c9a46a}
+.hero,.bridge,.ehead,.outcome,.close{background:var(--ink)}
+.hero::after,.bridge::after{content:"";position:absolute;inset:14px;border:1px solid rgb(201 164 106/.35);pointer-events:none}
+.rings circle{stroke:#c9a46a}
+.dots i.on{background:#c9a46a}
+.statement span{background-image:linear-gradient(90deg,var(--ac) 0 50%,var(--mu) 50% 100%)}
+.ask .n,.dc .n,.ri.on .ri-n{color:var(--ac)}
+.ask .ans{border-left-color:#c9a46a}
+.fact:first-child .v{color:var(--ac)}
+.stage .big{-webkit-text-stroke-color:rgb(201 164 106/.6);font-style:italic}
+</style>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const li=arr=>arr.map(x=>`<li>${esc(x)}</li>`).join("");
+
+const QA=[
+ ["Is this a 2027 plan or a 2030 plan?","It is the 2027 plan. Structured content and faster publishing pay off in holiday 2027, and a 2030 site will need both however AI shopping develops."],
+ ["Are we building for people or for AI agents?","Both. Today it is 100% people, and Engagement A structures content so the same source works for shoppers and for AI assistants. You do not have to pick a split now."],
+ ["What does it look like for our in-house teams, plus DEPT?","Two 12-week engagements. Your teams keep content, design, platform and build. We bring the content model and the workflow design."]
+];
+
+const E={
+ a:{key:"a",tab:"engagement-a",name:"Content strategy and modeling",short:"Engagement A",price:"12 weeks · $200K",
+  lede:"Give the migration team a content model and page-level briefs built around what Minted sells, product pages first.",
+  outcome:"Page-level content strategy and briefs, ready for Minted’s migration team.",
+  phases:[
+   {name:"Discover",w:[1,3],items:["Assess priority product pages, page families and components","Document the current information architecture, taxonomy and content governance"]},
+   {name:"Define",w:[4,8],items:["Future-state content strategy and AI-ready guidelines","Ontology, taxonomy, target information architecture, URL and linking rules","Reusable content models, what lives in the PIM, the CMS and the personalization tool, and clear ownership"]},
+   {name:"Hand off",w:[9,12],items:["Priority template briefs and component requirements","Human-reviewed product stories, FAQs and structured examples","Model validation and migration handoff roadmap"]}],
+  dels:[
+   {t:"Content strategy",d:"The future-state plan for what Minted publishes, starting with priority product pages and page families.",ph:1},
+   {t:"AI-ready guidelines",d:"Rules for writing and structuring content so search engines and AI assistants can read it and cite it.",ph:1},
+   {t:"Content model",d:"Taxonomy, information architecture and reusable content types, with copy in set lengths (long, medium, short, headline) to fit any module.",ph:1},
+   {t:"What lives where",d:"Product facts in the PIM. Content and its personalization variants in the CMS.",ph:1},
+   {t:"Priority template briefs",d:"Briefs and component requirements for the highest-priority templates, product pages first.",ph:2},
+   {t:"Examples and handoff",d:"Human-reviewed product stories, FAQs and structured examples, with a validated model and a migration handoff roadmap.",ph:2}],
+  team:{core:"Senior Content Strategist and Content Engineer.",support:"Client Partner, Delivery Lead, Content Strategy Director, and SEO and GEO Lead."},
+  provides:["Dedicated time from Minted’s teams. Minted owns content creation, design, platform, build and migration."]},
+ b:{key:"b",tab:"engagement-b",name:"AI-enabled marketing workflows",short:"Engagement B",price:"10–12 weeks · $180–250K*",
+  lede:"Map how marketing work gets done today, find where AI helps, put a value on each change, and design the new way of working. Then test 1 or 2 use cases with your own team.",
+  outcome:"Evidence from your own team on where AI helps, what it is worth and where people stay in charge.",
+  phases:[
+   {name:"Discover",w:[1,3],items:["Map current marketing workflows from brief to live: tasks, handoffs, approvals, review and QA","Inventory AI tools and data-use rules, and baseline effort","Review the new CMS and the AI tools built into it"]},
+   {name:"Define",w:[4,7],items:["Identify AI opportunities and calculate the value of each","Rank them and select 1 or 2 for the pilot","Sort steps into human-led and agent-led with DEPT’s Empathy First framework","Design the new way of working: roles, steps, tooling, guardrails and success criteria"]},
+   {name:"Pilot",w:[8,12],items:["Working proof of concept on Minted-approved AI tools","Trial with your team, measuring time, quality and adherence against today’s baselines, such as 13 weeks to launch a page","Handoff: a workflow map, a definition for each agent, and a recommendation to scale, adapt or stop"]}],
+  dels:[
+   {t:"Workflow map",d:"How marketing work gets done today and how it will run on the new CMS, with the effort at each step measured.",ph:0},
+   {t:"AI opportunity map",d:"Where AI can take on work or speed it up, with the tools and data rules each opportunity needs.",ph:1},
+   {t:"Value case",d:"The value of each opportunity, calculated and ranked, so you can choose where to invest.",ph:1},
+   {t:"New way of working",d:"Roles, agent and human steps, checkpoints and the right AI tooling, with one shared set of brand voice, style and QA rules for every agent.",ph:1},
+   {t:"Pilot and results",d:"1 or 2 use cases on Minted-approved tools, trialed with your team and measured on time, quality and adherence.",ph:2},
+   {t:"Handoff and recommendation",d:"An end-to-end workflow map and a definition for each agent, ready for your engineers to implement, plus a recommendation to scale, adapt or stop.",ph:2}],
+  team:{core:"Agentic Workflow Lead, AI Solutions Engineer and Measurement Lead.",support:"Delivery, Content Strategy, SEO and GEO, Tech Director and Client Partner."},
+  provides:["Approved use cases, tools, security and data rules, and sample content. Marketers, writers and editors for the pilot in weeks 8 to 12. Human review of outputs, a decision-maker and timely feedback. A content model, from Engagement A or Minted’s own."],
+  fn:"* Range is dependent on scope of engagement (site content, marketing workflows, design, engineering)"}
+};
+
+const MOVES=[
+ ["Make product pages earn the click","Content types for stories, Q&A, reviews and video.","Product pages","Marketing owns product page content, with one approval."],
+ ["Make every piece of content answer ready","AI-ready guidelines and structured product details.","Answer-ready content","AI-assisted drafting, with a person reviewing every piece."],
+ ["Test and personalize as one program","The default and its variants modeled together in the CMS.","Testing and personalization","Page owners propose tests and promote the winners."],
+ ["Run promotions as campaigns, not edits",null,"Promotions","One release per promotion. Legal approves the message once."],
+ ["Apply content as a system","Reusable content types, one source for every channel.","Content as a system","One set of copy and images, with a version per channel."]
+];
+
+/* intro */
+document.getElementById("qa").innerHTML=QA.map(([q,a],i)=>`<div class="ask wait"><div><span class="n">0${i+1} · You asked <span class="ok">Answered</span></span><h3>${esc(q)}</h3></div><div class="ans"><span class="eb">Our answer</span><p>${esc(a)}</p></div></div>`).join("");
+{
+ const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const why=document.getElementById("why"),asks=document.getElementById("asks");
+ const qs=[...asks.querySelectorAll(".ask")],dots=[...asks.querySelectorAll(".dots i")];
+ if(rm){document.body.classList.add("static-intro");document.querySelectorAll(".step").forEach(x=>x.classList.add("on"));why.classList.add("lit");qs.forEach(q=>{q.className="ask said"})}
+ else{
+  const prog=el=>{const r=el.getBoundingClientRect(),run=el.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/run))};
+  const upd=()=>{
+   const pw=prog(why);why.style.setProperty("--p",pw);why.classList.toggle("lit",pw>.02);why.classList.toggle("end",pw>.85);
+   why.querySelectorAll(".step").forEach(x=>x.classList.toggle("on",pw>=+x.dataset.at));
+   const pa=prog(asks);asks.style.setProperty("--p",pa);
+   const seg=.88/qs.length;
+   qs.forEach((q,i)=>{const l=(pa-i*seg)/seg;
+    const st=l<0?"wait":l<.72?"cur":"done";
+    if(!q.classList.contains(st)){q.classList.remove("wait","cur","done");q.classList.add(st)}
+    q.classList.toggle("said",st==="done"||(st==="cur"&&l>=.18));
+    dots[i].classList.toggle("on",l>=.18)});
+   asks.querySelectorAll(".step").forEach(x=>x.classList.toggle("on",pa>=+x.dataset.at));
+  };
+  let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;upd()})}},{passive:true});
+  addEventListener("resize",upd);upd();
+ }
+}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.18,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const toTabs=(smooth)=>document.querySelector("nav.tabs").scrollIntoView({behavior:smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"instant",block:"start"});
+document.querySelectorAll("[data-scroll]").forEach(b=>b.onclick=()=>{const t=b.dataset.scroll;if(t==="proposal")enter("overview");else document.getElementById(t).scrollIntoView({behavior:"smooth"})});
+
+/* gantt */
+const wk=`<div class="wk"><span></span><div>${Array.from({length:12},(_,i)=>`<span>${i+1}</span>`).join("")}</div></div>`;
+document.getElementById("gantt").innerHTML=wk+["a","b"].map(k=>{const e=E[k];return `<div class="gr"><span class="nm">${e.short}<small>${esc(e.name)}</small></span><div class="track">${e.phases.map((p,i)=>`<button class="seg p${i}" style="flex:${p.w[1]-p.w[0]+1};animation-delay:${.1+i*.12+(k==="b"?.2:0)}s" data-e="${k}" data-p="${i}">${p.name}<small>wk ${p.w[0]}–${p.w[1]}</small></button>`).join("")}</div></div>`}).join("");
+
+/* moves */
+document.getElementById("moves").innerHTML=MOVES.map((m,i)=>`<tr tabindex="0" data-m="${i}"><td><span class="mu num" style="font-size:12px">0${i+1}</span><div class="mv">${esc(m[0])}</div></td><td class="${m[1]?"":"off"}">${m[1]?esc(m[1]):'<span class="pill">Not in scope for this engagement.</span>'}</td><td><b>${esc(m[2])}.</b> <span class="mu">${esc(m[3])}</span></td></tr>`).join("");
+
+/* engagement views */
+const renderE=k=>{const e=E[k];
+ return `<div class="vh"><div style="display:grid;gap:6px"><span class="eb">${e.short}</span><h2>${esc(e.name)}</h2></div><span class="price">${e.price}</span></div>
+ <p style="font-size:17px;max-width:70ch">${esc(e.lede)}</p>
+ <div class="card"><div class="vh"><h3 style="font-size:17px">How it runs</h3><span class="mu" style="font-size:12px">Click a phase for detail</span></div>${wk}<div class="gr"><span class="nm">${e.short}</span><div class="track">${e.phases.map((p,i)=>`<button class="seg p${i}" style="flex:${p.w[1]-p.w[0]+1};animation-delay:${.1+i*.12}s" data-e="${k}" data-p="${i}">${p.name}<small>wk ${p.w[0]}–${p.w[1]}</small></button>`).join("")}</div></div></div>
+ <div class="dshow" data-e="${k}">
+  <div class="dshow-h"><div><span class="eb">${e.short} · ${esc(e.name)}</span><h3>What Minted gets in 12 weeks</h3></div><div class="ctrl"><span class="num cnt">01 / ${String(e.dels.length).padStart(2,"0")}</span><button class="pp" aria-label="Pause the walkthrough" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg></button></div></div>
+  <div class="dshow-b">
+   <div class="rail" role="tablist" aria-label="Deliverables">${e.dels.map((d,i)=>`<button class="ri" role="tab" aria-selected="false" data-i="${i}"><span class="ri-n num">${String(i+1).padStart(2,"0")}</span><span class="ri-t">${esc(d.t)}<small>${e.phases[d.ph].name}</small></span><i class="bar"><b></b></i></button>`).join("")}</div>
+   <div class="stage" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="outcome"><span class="eb">The outcome</span><p>${esc(e.outcome)}</p></div>
+ <div class="two"><div class="card"><span class="eb">DEPT® team</span><p><b>Core:</b> ${esc(e.team.core)}</p><p class="mu"><b style="color:var(--fg)">Support:</b> ${esc(e.team.support)}</p></div><div class="card"><span class="eb">What Minted provides</span><p class="mu">${e.provides.map(esc).join(" ")}</p></div></div>
+ ${e.fn?`<p class="fn mu">${esc(e.fn)}</p>`:""}`};
+document.getElementById("view-engagement-a").innerHTML=renderE("a");
+document.getElementById("view-engagement-b").innerHTML=renderE("b");
+
+
+/* deliverable showcase */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stageHTML=(k,i)=>{const e=E[k],d=e.dels[i],p=e.phases[d.ph];
+ const strip=Array.from({length:12},(_,w)=>`<i class="${w+1>=p.w[0]&&w+1<=p.w[1]?"in":""}"></i>`).join("");
+ return `<span class="big" aria-hidden="true">${String(i+1).padStart(2,"0")}</span>
+ <span class="pill ac" style="justify-self:start">${p.name} · weeks ${p.w[0]}–${p.w[1]}</span>
+ <h4>${esc(d.t)}</h4>
+ <p class="lead">${esc(d.d)}</p>
+ <div><div class="strip" aria-label="Lands in weeks ${p.w[0]} to ${p.w[1]} of 12">${strip}</div><div class="strip-l"><span>wk 1</span><span>wk 12</span></div></div>
+ <div style="display:grid;gap:8px"><span class="eb">The work behind it</span><ul>${li(p.items)}</ul></div>
+ <button class="more dc-open" data-e="${k}" data-d="${i}">Open full detail →</button>`};
+document.querySelectorAll(".dshow").forEach(sh=>{
+ const k=sh.dataset.e,n=E[k].dels.length,items=[...sh.querySelectorAll(".ri")],stage=sh.querySelector(".stage"),cnt=sh.querySelector(".cnt"),pp=sh.querySelector(".pp");
+ let at=-1;
+ if(reduce)sh.classList.add("static","paused");
+ const set=i=>{at=(i+n)%n;
+  items.forEach((b,j)=>{b.classList.toggle("on",j===at);b.classList.toggle("done",j<at);b.setAttribute("aria-selected",j===at)});
+  const on=items[at];on.classList.remove("on");void on.offsetWidth;on.classList.add("on");
+  const rl=on.parentElement;if(rl.scrollWidth>rl.clientWidth+2)rl.scrollTo({left:on.offsetLeft-16,behavior:reduce?'instant':'smooth'});stage.innerHTML=stageHTML(k,at);cnt.textContent=String(at+1).padStart(2,"0")+" / "+String(n).padStart(2,"0")};
+ items.forEach((b,j)=>{b.onclick=()=>set(j);b.querySelector(".bar b").addEventListener("animationend",()=>{if(b.classList.contains("on")&&!sh.classList.contains("paused"))set(at+1)})});
+ pp.onclick=()=>{const p=sh.classList.toggle("paused");pp.setAttribute("aria-pressed",p);pp.setAttribute("aria-label",p?"Play the walkthrough":"Pause the walkthrough");if(!p&&!reduce){sh.classList.remove("static");set(at)}};
+ sh.addEventListener("keydown",e=>{if(e.target.closest(".ri")&&(e.key==="ArrowDown"||e.key==="ArrowRight")){e.preventDefault();set(at+1);items[at].focus()}else if(e.target.closest(".ri")&&(e.key==="ArrowUp"||e.key==="ArrowLeft")){e.preventDefault();set(at-1);items[at].focus()}});
+ sh._restart=()=>set(0);
+ set(0);
+});
+
+/* drawer */
+const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim");let last=null,cur=null;
+const open=(html,ctx)=>{document.body.classList.add('dopen');if(drawer.hidden)last=document.activeElement;cur=ctx;drawer.innerHTML=html;drawer.hidden=false;scrim.hidden=false;drawer.scrollTop=0;
+ drawer.querySelector(".x").onclick=close;drawer.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>step(+b.dataset.nav));drawer.querySelector(".x").focus()};
+const close=()=>{document.body.classList.remove('dopen');drawer.hidden=true;scrim.hidden=true;cur=null;if(last)last.focus()};
+scrim.onclick=close;
+const head=(pill,title,sub)=>`<div class="dh"><div><span class="pill ac">${pill}</span><h2 id="dTitle">${title}</h2>${sub?`<p class="mu" style="margin-top:4px">${sub}</p>`:""}</div><button class="x">Close</button></div>`;
+const nav=(i,n)=>`<div class="nav2"><button data-nav="-1" ${i===0?"disabled style='opacity:.4'":""}>← Previous</button><button data-nav="1" ${i===n-1?"disabled style='opacity:.4'":""}>Next →</button></div>`;
+const phaseHTML=(k,i)=>{const e=E[k],p=e.phases[i],ds=e.dels.filter(d=>d.ph===i);
+ return head(`${e.short} · weeks ${p.w[0]}–${p.w[1]}`,p.name,esc(e.name))+
+ `<div class="card"><h3>What happens</h3><ul>${li(p.items)}</ul></div>`+
+ (ds.length?`<div class="card"><h3>Deliverables that land here</h3><ul>${ds.map(d=>`<li><b style="color:var(--fg)">${esc(d.t)}.</b> ${esc(d.d)}</li>`).join("")}</ul></div>`:"")+
+ nav(i,e.phases.length)};
+const delHTML=(k,i)=>{const e=E[k],d=e.dels[i],p=e.phases[d.ph];
+ return head(`${e.short} · deliverable ${String(i+1).padStart(2,"0")}`,esc(d.t),"")+
+ `<div class="card"><p style="font-size:16px">${esc(d.d)}</p></div>`+
+ `<div class="card"><dl class="kv"><dt>Lands in</dt><dd>${p.name}, weeks ${p.w[0]}–${p.w[1]}</dd><dt>Engagement</dt><dd>${esc(e.name)} · ${e.price.replace("*","")}</dd></dl></div>`+
+ `<div class="card"><h3>The work behind it</h3><ul>${li(p.items)}</ul></div>`+nav(i,e.dels.length)};
+const moveHTML=i=>{const m=MOVES[i];
+ return head(`Move ${String(i+1).padStart(2,"0")} of 05`,esc(m[0]),"")+
+ `<div class="card"><span class="eb" style="color:var(--ac)">The moves Engagement A sets up</span>${m[1]?`<p>${esc(m[1])}</p>`:`<p class="mu">Not in scope for this engagement.</p>`}</div>`+
+ `<div class="card"><span class="eb" style="color:var(--ac)">Engagement B · What each move asks of your team</span><h3>${esc(m[2])}</h3><p>${esc(m[3])}</p></div>`+nav(i,MOVES.length)};
+const step=d=>{if(!cur)return;const c={...cur,i:cur.i+d};
+ if(c.type==="p")open(phaseHTML(c.k,c.i),c);else if(c.type==="d")open(delHTML(c.k,c.i),c);else open(moveHTML(c.i),c)};
+document.addEventListener("click",e=>{
+ const s=e.target.closest(".seg");if(s){const c={type:"p",k:s.dataset.e,i:+s.dataset.p};open(phaseHTML(c.k,c.i),c);return}
+ const d=e.target.closest(".dc,.dc-open");if(d){const c={type:"d",k:d.dataset.e,i:+d.dataset.d};open(delHTML(c.k,c.i),c);return}
+ const r=e.target.closest("tr[data-m]");if(r){const c={type:"m",i:+r.dataset.m};open(moveHTML(c.i),c);return}
+ const j=e.target.closest("[data-jump]");if(j){location.hash=j.dataset.jump;toTabs(true)}
+});
+document.getElementById("moves").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-m]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();r.click()}});
+document.addEventListener("keydown",e=>{if(drawer.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
+
+
+/* tabs */
+const TABS=["overview","engagement-a","engagement-b","how-we-work","next-steps"];
+const introEl=document.getElementById("intro"),engEl=document.getElementById("eng");
+const setMode=on=>{introEl.hidden=on;engEl.hidden=!on};
+function enter(tab){setMode(true);scrollTo({top:0,behavior:"instant"});if(location.hash.slice(1)!==tab)location.hash=tab;else route();engEl.querySelector("nav.tabs a[aria-current]")?.focus({preventScroll:true})}
+const route=()=>{const h=location.hash.slice(1),c=TABS.includes(h)?h:"overview";if(TABS.includes(h)&&engEl.hidden){setMode(true);scrollTo({top:0,behavior:"instant"})}else if(!TABS.includes(h)&&!engEl.hidden){setMode(false)}
+ TABS.forEach(k=>{const v=document.getElementById("view-"+k);const on=k===c;v.hidden=!on;v.classList.toggle("show",on);const a=document.querySelector(`[data-tab="${k}"]`);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(!drawer.hidden)close();{const nv=document.querySelector("nav.tabs");if(scrollY>nv.offsetTop+2)nv.scrollIntoView({behavior:"instant",block:"start"})}const sh=document.querySelector("#view-"+c+" .dshow");if(sh&&sh._restart)sh._restart()};
+addEventListener("hashchange",route);
+document.getElementById("restart").onclick=()=>{
+ if(!drawer.hidden)close();setMode(false);
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ scrollTo({top:0,behavior:"instant"});dispatchEvent(new Event("scroll"));
+ document.querySelector(".cue").focus({preventScroll:true});
+};
+if(TABS.includes(location.hash.slice(1))){setMode(true);route();scrollTo({top:0,behavior:"instant"})}else{setMode(false);route()}
+}
+</script>
+</body>
+</html>
